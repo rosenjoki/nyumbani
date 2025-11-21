@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyumba Nairobi: Vacant House Finder</title>
+    <!-- Load Tailwind CSS for modern, responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc; /* Light background */
+        }
+        .main-blue { background-color: #1a202c; } /* Deep Navy/Black for headers/footers */
+        .heading-text { color: #1f2937; } /* Near-Black/Dark Gray (fallback text) */
+        .accent-blue { background-color: #3b82f6; } /* Standard Blue */
+        .accent-text { color: #3b82f6; }
+        .card-shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+        /* Simulation of PHP data display - hidden by default */
+        .php-simulation { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar (White, Black Text, Blue Accent) -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold text-black tracking-tight">Nyumba Nairobi</h1>
+            <div class="space-x-4 flex items-center">
+                <a href="#" onclick="showSection('listings');" class="text-gray-600 hover:text-blue-600 font-semibold transition-colors duration-200" id="nav-listings">Find House</a>
+                <a href="#" onclick="showSection('post');" class="bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors duration-200 shadow-lg" id="nav-post">Post Vacancy</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- PHP Simulation Data (Placeholder for Database/API Fetch) -->
+        <div class="php-simulation" id="php-house-data">
+            [
+                {"id": 101, "title": "Spacious 2 Bedroom Apartment", "location": "Kilimani", "price": "Ksh 45,000", "type": "Apartment", "bedrooms": 2, "details": "Modern finish, secure, close to Yaya Centre. Perfect for young professionals. Water/Wifi inclusive.", "landlord_contact": "0712 345 678", "image": "https://placehold.co/400x250/1a202c/ffffff?text=KILIMANI+2-BR"},
+                {"id": 102, "title": "Cozy Bedsitter with Balcony", "location": "Rongai", "price": "Ksh 12,000", "type": "Bedsitter", "bedrooms": 0, "details": "Tiled floor, quiet compound, good transport links. Available immediately. Prepaid electricity.", "landlord_contact": "0723 456 789", "image": "https://placehold.co/400x250/3b82f6/ffffff?text=RONGAI+BEDSITTER"},
+                {"id": 103, "title": "3 Bedroom Townhouse (Gated)", "location": "Karen", "price": "Ksh 150,000", "type": "Townhouse", "bedrooms": 3, "details": "Private compound, staff quarters, ample parking. High-security area. Viewings by appointment only.", "landlord_contact": "0734 567 890", "image": "https://placehold.co/400x250/1a202c/ffffff?text=KAREN+TOWNHOUSE"},
+                {"id": 104, "title": "Affordable Single Room", "location": "Kasarani", "price": "Ksh 6,500", "type": "Single Room", "bedrooms": 0, "details": "Shared facilities, ideal for students. Clean and well-maintained. Close to bus stage.", "landlord_contact": "0745 678 901", "image": "https://placehold.co/400x250/3b82f6/ffffff?text=KASARANI+ROOM"}
+            ]
+        </div>
+        
+        <!-- 1. House Listings Section -->
+        <section id="listings" class="mb-12 transition-opacity duration-300">
+            <!-- HEADING FIX: NEW CONTAINER FOR BLUE BACKGROUND AND WHITE TEXT -->
+            <div class="accent-blue text-white p-4 rounded-xl shadow-lg mb-6">
+                 <h2 class="text-4xl font-extrabold">Vacant Houses in Nairobi</h2>
+            </div>
+            
+            <!-- Search & Filter Bar (White/Blue/Black) -->
+            <div class="bg-white p-6 rounded-xl card-shadow mb-8 shadow-inner">
+                <h3 class="text-xl font-bold mb-4 text-gray-800">Search & Filter</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <input type="text" id="search-location" placeholder="Location (e.g., Kilimani)" class="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    <select id="filter-type" class="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white">
+                        <option value="">Property Type</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Bedsitter">Bedsitter</option>
+                        <option value="Townhouse">Townhouse</option>
+                        <option value="Single Room">Single Room</option>
+                    </select>
+                    <input type="number" id="filter-min-price" placeholder="Min Price (Ksh)" class="p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                    <button onclick="filterListings()" class="accent-blue text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-colors duration-200">Search Listings</button>
+                </div>
+            </div>
+
+            <!-- Listing Cards (PHP Loop Simulation) -->
+            <div id="listings-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Listings generated by JavaScript here -->
+            </div>
+        </section>
+
+        <!-- 2. Landlord Post Section -->
+        <section id="post" class="hidden transition-opacity duration-300 opacity-0">
+             <!-- HEADING FIX: NEW CONTAINER FOR BLUE BACKGROUND AND WHITE TEXT -->
+            <div class="accent-blue text-white p-4 rounded-xl shadow-lg mb-6">
+                <h2 class="text-4xl font-extrabold">Post a Vacant House (Landlords Only)</h2>
+            </div>
+
+            <!-- Post Form (Interactive) -->
+            <div class="bg-white p-8 rounded-xl card-shadow shadow-2xl max-w-2xl mx-auto">
+                <p class="text-gray-600 mb-6">Your listing will be reviewed and published within 2 hours. Fields marked * are required.</p>
+                
+                <form id="listing-form" onsubmit="handleListingSubmission(event)">
+                    
+                    <div class="mb-4">
+                        <label for="post-title" class="block text-gray-700 font-semibold mb-2">Title of Listing *</label>
+                        <input type="text" id="post-title" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., Executive 1 Bedroom Apartment, Lavington">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="post-location" class="block text-gray-700 font-semibold mb-2">Location (Nairobi Area) *</label>
+                            <input type="text" id="post-location" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., Westlands">
+                        </div>
+                        <div>
+                            <label for="post-price" class="block text-gray-700 font-semibold mb-2">Monthly Price (Ksh) *</label>
+                            <input type="number" id="post-price" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 35000">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="post-type" class="block text-gray-700 font-semibold mb-2">Property Type *</label>
+                        <select id="post-type" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white">
+                            <option value="">Select Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Bedsitter">Bedsitter</option>
+                            <option value="Townhouse">Townhouse</option>
+                            <option value="Single Room">Single Room</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label for="post-details" class="block text-gray-700 font-semibold mb-2">Property Details / Amenities *</label>
+                        <textarea id="post-details" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Describe key features, security, and contact method..."></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="post-contact" class="block text-gray-700 font-semibold mb-2">Landlord Contact Number *</label>
+                        <input type="text" id="post-contact" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="e.g., 07XX XXX XXX">
+                    </div>
+
+
+                    <button type="submit" class="w-full accent-blue text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition-colors duration-200 shadow-md">Submit Listing for Review</button>
+                    
+                    <div id="post-message" class="mt-4 text-center text-sm font-medium hidden"></div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Dynamic Message/Modal Area -->
+        <div id="dynamic-message" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden items-center justify-center z-50">
+            <div class="bg-white p-8 rounded-xl shadow-2xl max-w-md w-full">
+                <h3 id="message-title" class="text-2xl font-bold mb-4 accent-text"></h3>
+                <p id="message-content" class="text-gray-700 mb-6"></p>
+                <button onclick="closeMessage()" class="w-full accent-blue text-white font-bold py-2 rounded-lg hover:bg-blue-700">Close</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="main-blue text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Nyumba Nairobi. Built for Kenyan efficiency and security. | <a href="#" class="text-blue-300 hover:text-white">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // --- PHP/Backend Simulation (JavaScript) ---
+        let houseListings = JSON.parse(document.getElementById('php-house-data').textContent.trim());
+
+        function generateListingCard(listing) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl overflow-hidden card-shadow hover:shadow-lg transition-shadow duration-300 border-t-4 border-blue-600';
+            
+            // Format the contact information clearly for display
+            const contactInfo = `Contact Landlord: ${listing.landlord_contact || 'N/A'}`;
+            
+            // This structure simulates the output of a PHP foreach loop hitting the database
+            const phpOutput = `
+                <!-- PHP Output for Listing ID: ${listing.id} -->
+                <img src="${listing.image}" alt="Property in ${listing.location}" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">${listing.title}</h3>
+                    <p class="text-2xl font-extrabold accent-text mb-3">${listing.price}</p>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p><strong class="text-black">Location:</strong> ${listing.location}</p>
+                        <p><strong class="text-black">Type:</strong> ${listing.type}</p>
+                        ${listing.bedrooms > 0 ? `<p><strong class="text-black">Bedrooms:</strong> ${listing.bedrooms}</p>` : ''}
+                    </div>
+                    <p class="text-gray-700 text-sm mt-3 truncate">${listing.details}</p>
+                    <p class="text-sm font-bold text-black mt-2">${contactInfo}</p>
+                    <button onclick="showMessage('Listing Details: ${listing.title}', '${listing.details}.<br><br>Landlord Contact: <b>${listing.landlord_contact}</b>')" class="mt-4 w-full bg-black text-white py-2 rounded-lg text-sm font-semibold hover:bg-gray-800 transition-colors duration-200">View Full Details</button>
+                </div>
+            `;
+            card.innerHTML = phpOutput;
+            return card;
+        }
+
+        function renderListings(filteredListings = houseListings) {
+            const container = document.getElementById('listings-container');
+            container.innerHTML = '';
+            if (filteredListings.length === 0) {
+                container.innerHTML = '<p class="text-center text-gray-500 col-span-3 p-10">No vacant houses match your search criteria in Nairobi. Try a broader area!</p>';
+                return;
+            }
+            filteredListings.forEach(listing => {
+                container.appendChild(generateListingCard(listing));
+            });
+        }
+
+        // --- UI/UX Navigation Functions ---
+
+        function showSection(sectionId) {
+            const listingsSection = document.getElementById('listings');
+            const postSection = document.getElementById('post');
+            
+            const navListings = document.getElementById('nav-listings');
+            const navPost = document.getElementById('nav-post');
+
+            // Reset nav colors 
+            if (navListings) navListings.classList.remove('accent-text', 'font-bold');
+            if (navPost) {
+                navPost.classList.remove('bg-blue-700', 'accent-text', 'font-bold'); 
+                navPost.classList.add('bg-blue-600');
+            }
+
+            // Set visibility
+            if (sectionId === 'listings') {
+                listingsSection.classList.remove('hidden', 'opacity-0');
+                postSection.classList.add('hidden', 'opacity-0');
+                if (navListings) navListings.classList.add('accent-text', 'font-bold');
+                window.scrollTo(0, 0); 
+            } else if (sectionId === 'post') {
+                postSection.classList.remove('hidden', 'opacity-0');
+                listingsSection.classList.add('hidden', 'opacity-0');
+                // Highlight the Post button
+                if (navPost) {
+                    navPost.classList.remove('bg-blue-600');
+                    navPost.classList.add('bg-blue-700', 'accent-text', 'font-bold');
+                }
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function filterListings() {
+            const location = document.getElementById('search-location').value.toLowerCase().trim();
+            const type = document.getElementById('filter-type').value;
+            const minPrice = parseInt(document.getElementById('filter-min-price').value) || 0;
+
+            const filtered = houseListings.filter(listing => {
+                const matchesLocation = location === '' || listing.location.toLowerCase().includes(location);
+                const matchesType = type === '' || listing.type === type;
+                const matchesPrice = parseInt(listing.price.replace(/[^\d]/g, '')) >= minPrice;
+                return matchesLocation && matchesType && matchesPrice;
+            });
+
+            renderListings(filtered);
+        }
+
+        function handleListingSubmission(event) {
+            event.preventDefault();
+            const title = document.getElementById('post-title').value;
+            const location = document.getElementById('post-location').value;
+            const price = document.getElementById('post-price').value;
+            const type = document.getElementById('post-type').value;
+            const details = document.getElementById('post-details').value;
+            const contact = document.getElementById('post-contact').value; // New field
+
+            // In a real PHP application, this data would be sanitized and sent to a database.
+            
+            const newListing = {
+                id: Date.now(),
+                title: title,
+                location: location,
+                price: `Ksh ${price}`,
+                type: type,
+                details: details,
+                bedrooms: 0, 
+                landlord_contact: contact, // Added contact
+                image: `https://placehold.co/400x250/1a202c/ffffff?text=NEW+LISTING`
+            };
+
+            houseListings.push(newListing); // Add new listing to the array
+            
+            // Display success message using the dynamic message box
+            showMessage(
+                "Submission Received!",
+                `Thank you, Landlord! Your listing for "${title}" in ${location} has been received and will be published shortly after review. The contact number is: ${contact}`
+            );
+
+            document.getElementById('listing-form').reset();
+            showSection('listings'); 
+            renderListings(); 
+        }
+        
+        function showMessage(title, content) {
+            document.getElementById('message-title').innerHTML = title;
+            document.getElementById('message-content').innerHTML = content;
+            document.getElementById('dynamic-message').classList.remove('hidden');
+            document.getElementById('dynamic-message').classList.add('flex');
+        }
+
+        function closeMessage() {
+            document.getElementById('dynamic-message').classList.add('hidden');
+            document.getElementById('dynamic-message').classList.remove('flex');
+        }
+
+
+        // Initialize the app on load
+        window.onload = function() {
+            renderListings();
+            showSection('listings'); 
+        };
+    </script>
+
+</body>
+</html>
